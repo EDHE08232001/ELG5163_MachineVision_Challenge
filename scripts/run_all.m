@@ -28,5 +28,13 @@ for k = 1:numel(files)
         fprintf('    %s  X=%7.1f  Y=%7.1f  angle=%7.1f\n', obj_descriptor{r,:});
     end
 end
+% one combined file with every descriptor (handy for the report appendix)
+fid = fopen(fullfile(fileparts(outDir), 'all_descriptors.txt'), 'w');
+for k = 1:numel(results)
+    fprintf(fid, '=== %s.dat ===\n', results(k).name);
+    fprintf(fid, '%s\n', strtrim(fileread(fullfile(outDir, [results(k).name '.dat']))));
+    fprintf(fid, '\n');
+end
+fclose(fid);
 fprintf('Descriptors written to %s\n', outDir);
 end

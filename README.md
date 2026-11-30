@@ -17,24 +17,50 @@ obj_descriptor = obj_inspect(image, 'im01.dat'); % writes im01.dat
 .
 ├── src/
 │   └── obj_inspect.m          <- THE deliverable (submit this file)
+├── data/
+│   └── images/                the 12 sample images (im00.png ... im11.png)
+├── outputs/                   everything the code produces, already generated
+│   ├── dat/                   im00.dat ... im11.dat, one descriptor per sample image
+│   ├── all_descriptors.txt    all 12 descriptors in one file (report appendix)
+│   ├── figures/               annotated overlays + intermediate steps for im01
+│   ├── run_log.txt            console output of run_all (counts, poses, timing)
+│   └── test_log.txt           output of the regression tests
 ├── scripts/                   helpers for development and the report (not submitted)
 │   ├── setup_paths.m          adds src/ to the path; Octave compatibility
-│   ├── get_image_dir.m        extracts challenge_instructions/images.zip on first use
-│   ├── run_all.m              runs obj_inspect on every sample image -> outputs/dat
-│   └── visualize_results.m    annotated overlays and intermediate masks -> outputs/figures
-├── tests/
-│   ├── test_obj_inspect.m     regression tests on the 12 sample images
-│   └── octave_compat/
-│       └── writecell.m        minimal writecell() for GNU Octave only
-├── outputs/
-│   ├── dat/                   descriptors produced for the 12 sample images
-│   └── figures/               (git-ignored) generated overlays
-├── challenge_instructions/    original statement, template and sample images
-│   ├── ELG5163_MV_Challenge_2026.pdf
-│   ├── obj_inspect.m          untouched template
-│   └── images.zip
-└── data/images/               (git-ignored) extracted automatically from images.zip
+│   ├── get_image_dir.m        location of the sample images
+│   ├── run_all.m              runs obj_inspect on every sample image -> outputs/
+│   └── visualize_results.m    overlays and intermediate masks -> outputs/figures
+└── tests/
+    ├── test_obj_inspect.m     regression tests on the 12 sample images
+    └── octave_compat/
+        └── writecell.m        minimal writecell() for GNU Octave only
 ```
+
+---
+
+## Generated outputs (no need to run anything)
+
+All the results are already committed in [`outputs/`](outputs), so you can browse them on GitHub without MATLAB:
+
+| File | What it is |
+|---|---|
+| [`outputs/dat/imXX.dat`](outputs/dat) | the required descriptor for each sample image |
+| [`outputs/all_descriptors.txt`](outputs/all_descriptors.txt) | all 12 descriptors together, ready to paste into the report appendix |
+| [`outputs/figures/imXX_overlay.png`](outputs/figures) | each image with the detections drawn on it (see the legend below) |
+| `outputs/figures/im01_step_*.png` | intermediate masks for im01: (b) scale markers, (c) white axis stripes, (d) raw colour masks, (e) filled part blobs |
+| [`outputs/run_log.txt`](outputs/run_log.txt) | per-image part list with poses and runtime |
+| [`outputs/test_log.txt`](outputs/test_log.txt) | regression test results (all pass) |
+
+On the overlays:
+
+- **Cyan circles:** the scale markers.
+- **Magenta lines:** the fitted axes. The white dot is the origin.
+- **Coloured squares:** the fitted part cells.
+- **Black dots:** the part origins.
+- **Blue lines:** the part orientations.
+- **Labels:** `label (X, Y, angle)`.
+
+These outputs were produced with GNU Octave 8 and its image package. MATLAB should give the same numbers, but run it once there before submitting.
 
 ---
 
@@ -57,7 +83,7 @@ All commands below are typed at the MATLAB (or Octave) prompt from the **reposit
 
 ```matlab
 addpath src
-image = imread('data/images/im01.png');   % run step 2 once first so data/images exists
+image = imread('data/images/im01.png');
 obj_descriptor = obj_inspect(image, 'im01.dat')
 ```
 
@@ -67,10 +93,10 @@ The `.dat` file is written to the current folder, or to whatever path you pass a
 
 ```matlab
 addpath scripts
-run_all                  % -> outputs/dat/im00.dat ... im11.dat, plus a console summary
+run_all                  % -> outputs/dat/*.dat and outputs/all_descriptors.txt
 ```
 
-On the first run, `run_all` (like every helper) extracts `challenge_instructions/images.zip` into `data/images/`. You can also run on your own folder with `run_all('path/to/pngs', 'path/to/out')`.
+You can also run on your own folder with `run_all('path/to/pngs', 'path/to/out/dat')`.
 
 ### 3. Regression tests
 
@@ -95,13 +121,7 @@ visualize_results                      % overlays for all images
 visualize_results({'im01'}, [], true)  % overlay and the masks of each intermediate step
 ```
 
-The images are saved in `outputs/figures/`. On the overlays:
-
-- **Cyan circles:** the scale markers.
-- **Magenta lines:** the fitted axes.
-- **Coloured squares:** the fitted part cells.
-- **Black dots:** the part origins.
-- **Blue lines:** the part orientations.
+The images are saved in `outputs/figures/` (legend in the "Generated outputs" section above).
 
 ### Octave
 

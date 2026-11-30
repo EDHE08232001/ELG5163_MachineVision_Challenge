@@ -1,0 +1,20 @@
+PASS  im01: count and labels match the reference
+PASS  im01: poses within 1.0 cm / 2.5 deg of the reference  [max pos err 0.40 cm]
+PASS  im00: 0 part(s) ""
+PASS  im01: 5 part(s) "ILQST"
+PASS  im02: 5 part(s) "ILQST"
+PASS  im03: 5 part(s) "ILQST"
+PASS  im04: 5 part(s) "ILQST"
+PASS  im05: 10 part(s) "IILLQQSSTT"
+PASS  im06: 8 part(s) "LLLLQQQQ"
+PASS  im07: 5 part(s) "ILQTT"
+PASS  im08: 6 part(s) "ILLQST"
+PASS  im09: 5 part(s) "ILQST"
+PASS  im10: 5 part(s) "ILQST"
+PASS  im11: 5 part(s) "ILQST"
+PASS  im07: matches the designed layout  [max pos err 0.27 cm]
+PASS  im10: same poses as im09 (camera moved, scene unchanged)  [max pos err 0.10 cm]
+PASS  im11: same poses as im09 (camera moved, scene unchanged)  [max pos err 0.10 cm]
+PASS  im05.dat: n+1 rows x 4 columns, header "n,0,0,0", labels sorted
+
+All tests passed.

@@ -40,8 +40,12 @@ function save_overlay(image, D, dbg, file)
 Hinv = inv(dbg.H);
 toPx = @(f) frame_to_px(f, dbg.axes, Hinv);
 
-fig = figure('Visible', 'off', 'Position', [0 0 1440 810]);
+[h, w, ~] = size(image);
+fig = figure('Visible', 'off', 'Position', [0 0 w h] / 1.5, 'Color', 'k');
 imshow(image); hold on;
+% axes fill the whole figure so overlay pixels line up with image pixels
+set(gca, 'Position', [0 0 1 1], 'XLim', [0.5 w + 0.5], 'YLim', [0.5 h + 0.5]);
+axis off;
 
 % markers
 m = dbg.markersPx;
@@ -68,17 +72,17 @@ for i = 1:numel(dbg.parts)
         p.label, p.X, p.Y, p.angle, ' deg'), 'Color', 'w', ...
         'FontSize', 9, 'FontWeight', 'bold', 'BackgroundColor', [0 0 0]);
 end
-title(sprintf('%d part(s) detected', D{1,1}));
+text(20, 30, sprintf('%d part(s) detected', D{1,1}), 'Color', 'w', ...
+     'FontSize', 12, 'FontWeight', 'bold', 'BackgroundColor', [0 0 0]);
 hold off;
-print(fig, file, '-dpng', '-r100');
+print(fig, file, '-dpng', '-r96');
 close(fig);
 end
 
 
 function save_steps(image, dbg, outDir, name)
 cm = dbg.colourMasks;
-steps = { 'a_input',        image; ...
-          'b_markers_mask', dbg.markerMask; ...
+steps = { 'b_markers_mask', dbg.markerMask; ...
           'c_white_mask',   dbg.whiteMask; ...
           'd_colour_raw',   cat(3, cm.red, cm.green, cm.yellow); ...
           'e_colour_filled',cat(3, cm.redFilled | cm.yellowFilled, ...
