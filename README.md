@@ -29,7 +29,9 @@ Parts are about 1 cm tall, so their tops appear slightly magnified away from the
 src/obj_inspect.m          the solution (the file to submit)
 scripts/                   helpers: run every image, draw overlays
 tests/                     regression tests on the sample images
-figures/                   overlays and intermediate masks (for the report)
+outputs/dat/               the .dat descriptor for each sample image
+outputs/all_descriptors.txt  all 12 descriptors in one file (report appendix)
+outputs/figures/           overlays and intermediate masks (for the report)
 ```
 
 The sample images are not in this repository. To run the helpers, put them in `data/images/`, which is ignored by git.
@@ -44,14 +46,14 @@ image = imread('im01.png');
 obj_descriptor = obj_inspect(image, 'im01.dat')
 ```
 
-To process every sample image into `descriptors/`:
+To process every sample image into `outputs/dat/`:
 
 ```matlab
 addpath scripts
 run_all
 ```
 
-To regenerate the figures in `figures/`:
+To regenerate the figures in `outputs/figures/`:
 
 ```matlab
 addpath scripts

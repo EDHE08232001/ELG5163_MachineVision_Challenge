@@ -1,8 +1,5 @@
 # Input images are not part of the submission. Put them in data/images locally.
 data/
-# Descriptors written by scripts/run_all.m
-descriptors/
-*.dat
 # MATLAB / Octave clutter
 *.asv
 *.m~

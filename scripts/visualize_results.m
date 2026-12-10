@@ -8,7 +8,7 @@ if nargin < 1 || isempty(names)
 elseif ischar(names)
     names = {names};
 end
-if nargin < 2 || isempty(outDir), outDir = fullfile(root, 'figures'); end
+if nargin < 2 || isempty(outDir), outDir = fullfile(root, 'outputs', 'figures'); end
 if nargin < 3, showSteps = false; end
 if ~exist(outDir, 'dir'), mkdir(outDir); end
 

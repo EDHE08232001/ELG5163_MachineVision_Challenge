@@ -2,7 +2,7 @@ function results = run_all(imageDir, outDir)
 
 root = setup_paths();
 if nargin < 1 || isempty(imageDir), imageDir = get_image_dir(); end
-if nargin < 2 || isempty(outDir),   outDir   = fullfile(root, 'descriptors'); end
+if nargin < 2 || isempty(outDir),   outDir   = fullfile(root, 'outputs', 'dat'); end
 if ~exist(outDir, 'dir'), mkdir(outDir); end
 
 files = dir(fullfile(imageDir, '*.png'));
