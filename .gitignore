@@ -1,3 +1,5 @@
+# Input images are not part of the submission. Put them in data/images locally.
+data/
 # MATLAB / Octave clutter
 *.asv
 *.m~

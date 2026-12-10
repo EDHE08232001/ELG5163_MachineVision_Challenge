@@ -1,16 +1,4 @@
 function visualize_results(names, outDir, showSteps)
-%VISUALIZE_RESULTS Save annotated overlays of the obj_inspect results.
-%   visualize_results()                     all images in data/images
-%   visualize_results({'im01','im08'})      selected images
-%   visualize_results(names, outDir)        custom output folder
-%   visualize_results(names, outDir, true)  also save intermediate steps
-%                                           (masks) for the report
-%
-%   Overlay legend:
-%     cyan circles   detected scale markers
-%     magenta lines  fitted X / Y stripe centre lines, white dot = origin
-%     coloured cells fitted part templates, black dot = part origin,
-%                    arrow = part orientation, text = label (X, Y, angle)
 
 root = setup_paths();
 imageDir = get_image_dir();
@@ -35,7 +23,6 @@ for k = 1:numel(names)
 end
 end
 
-
 function save_overlay(image, D, dbg, file)
 Hinv = inv(dbg.H);
 toPx = @(f) frame_to_px(f, dbg.axes, Hinv);
@@ -43,15 +30,12 @@ toPx = @(f) frame_to_px(f, dbg.axes, Hinv);
 [h, w, ~] = size(image);
 fig = figure('Visible', 'off', 'Position', [0 0 w h] / 1.5, 'Color', 'k');
 imshow(image); hold on;
-% axes fill the whole figure so overlay pixels line up with image pixels
 set(gca, 'Position', [0 0 1 1], 'XLim', [0.5 w + 0.5], 'YLim', [0.5 h + 0.5]);
 axis off;
 
-% markers
 m = dbg.markersPx;
 plot(m(:,1), m(:,2), 'co', 'MarkerSize', 18, 'LineWidth', 2);
 
-% axes (drawn from -60..60 cm along X and -35..35 cm along Y)
 ax = toPx([-60 0; 60 0]); ay = toPx([0 -35; 0 35]); o = toPx([0 0]);
 plot(ax(:,1), ax(:,2), 'm-', 'LineWidth', 1.5);
 plot(ay(:,1), ay(:,2), 'm-', 'LineWidth', 1.5);
@@ -79,7 +63,6 @@ print(fig, file, '-dpng', '-r96');
 close(fig);
 end
 
-
 function save_steps(image, dbg, outDir, name)
 cm = dbg.colourMasks;
 steps = { 'b_markers_mask', dbg.markerMask; ...
@@ -94,7 +77,6 @@ for s = 1:size(steps, 1)
     imwrite(img, fullfile(outDir, sprintf('%s_step_%s.png', name, steps{s,1})));
 end
 end
-
 
 function px = frame_to_px(f, ax, Hinv)
 w = ax.origin + f(:,1) * ax.u + f(:,2) * ax.v;

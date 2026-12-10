@@ -1,7 +1,4 @@
 function writecell(C, filename)
-% Minimal stand-in for MATLAB's writecell (R2019a+) so that obj_inspect.m
-% can be exercised under GNU Octave. Only added to the path by the helper
-% scripts when running in Octave; MATLAB uses its built-in writecell.
 fid = fopen(filename, 'w');
 if fid < 0, error('writecell:open', 'Cannot open %s', filename); end
 for r = 1:size(C, 1)
